@@ -11,6 +11,9 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- Util ---------- */
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Format teks soal: paragraf kode (berakhiran ; } ] ?>) tampil di kotak monospace, sisanya teks biasa */
+const qfmt = s => String(s).split('\n\n').map(p => /(;|\}|\]|\?>)\s*$/.test(p)
+  ? `<pre class="code"><code>${esc(p)}</code></pre>` : `<p class="qp">${esc(p)}</p>`).join('');
 const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
 const say = m => { live.textContent = ''; setTimeout(() => live.textContent = m, 50); };
 const store = {
@@ -278,7 +281,7 @@ function renderQ(){
       <div class="qno">Soal <b>${S.cur + 1}</b> / ${S.qs.length}</div>
       <button class="flagbtn" data-a="flag" aria-pressed="${!!S.flags[S.cur]}">${I.flag}Ragu-ragu</button>
     </div>
-    <div class="qt" id="qt">${esc(q[0])}</div>
+    <div class="qt" id="qt">${qfmt(q[0])}</div>
     <div class="opts" role="radiogroup" aria-labelledby="qt">${opts}</div>${fb}`;
 }
 
@@ -404,7 +407,7 @@ function renderReview(){
     const st = r.ok ? ['ok', 'Benar'] : r.blank ? ['nul', 'Tidak dijawab'] : ['no', 'Salah'];
     return `<article class="rv ${r.ok ? 'ok' : r.blank ? 'nul' : ''}">
       <div class="rv-top">Soal ${r.i + 1}<span class="badge ${st[0]}">${st[1]}</span>${r.flag ? `<span class="badge nul">Ragu-ragu</span>` : ''}</div>
-      <div class="qt">${esc(r.q[0])}</div>
+      <div class="qt">${qfmt(r.q[0])}</div>
       ${r.q[1].map((o, k) => {
         const key = k === r.q[2], mine = k === r.a && !key;
         return `<div class="ro ${key ? 'key' : mine ? 'mine' : ''}"><span class="l">${LET[k]}</span><span>${esc(o)}</span>
