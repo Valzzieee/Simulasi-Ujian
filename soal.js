@@ -1,165 +1,417 @@
-/* ==========================================================
-   BANK SOAL
-   Format tiap soal: ["Pertanyaan", ["A","B","C","D","E"], indexJawabanBenar]
-   indexJawabanBenar dimulai dari 0 (0 = A, 1 = B, dst).
-   Untuk menambah ujian baru, salin satu objek di dalam EXAMS.
-   ========================================================== */
-const EXAMS=[{id:'pjok',title:'Latihan Ujian PJOK',sub:'Kelas XI • SAS Ganjil • 50 soal pilihan ganda • 60 menit',minutes:60,
-q:[
-["Gerakan berdiri dengan kedua tangan sebagai tumpuan disebut …",["Guling depan","Guling belakang","Lompat harimau","Headstand","Handstand"],4],
-["Tiger sprong adalah gerakan senam lantai yang menyerupai gerakan …",["Kelinci melompat","Singa melompat","Harimau melompat","Beruang berjalan","Lilin"],2],
-["Gerakan senam lantai lebih menitikberatkan pada faktor … dan …",["Keseimbangan, kelentukan","Kekuatan, kelentukan","Kekuatan, ketahanan","Ketahanan, keseimbangan","Ketahanan, kelincahan"],0],
-["Tujuan utama dari senam lantai adalah untuk meningkatkan … tubuh.",["Ketahanan fisik","Kekuatan","Kesadaran","Keseimbangan","Kelenturan"],4],
-["Agar dapat melakukan gerakan meroda dengan baik dibutuhkan … yang tinggi.",["Kekuatan otot kaki","Kekuatan otot betis","Daya tahan otot panggul","Koordinasi gerakan","Keindahan gerakan"],3],
-["Keterampilan gerak lompat jongkok dimulai dengan posisi tubuh …",["Duduk","Jongkok","Berdiri","Jinjit","Bungkuk"],1],
-["Senam lantai dapat dilakukan di ruangan yang berukuran … meter.",["12 x 12 meter","12 x 13 meter","13 x 13 meter","13 x 14 meter","14 x 14 meter"],0],
-["Sikap awal gerakan lompat harimau adalah …",["Berdiri tegak menyamping arah gerakan, kedua tangan lurus ke atas","Berdiri tegak menghadap ke depan (matras), kedua lengan lurus di samping badan","Berdiri tegak dengan salah satu kaki dimajukan, kedua tangan lurus terbuka","Pinggul diangkat tinggi dengan bertumpu di bangku dengan kedua tangan","Jongkok membelakangi arah gerakan (matras), kedua telapak tangan di samping telinga"],1],
-["Senam lantai sering menggunakan peralatan untuk meningkatkan berikut ini, kecuali …",["Kekuatan","Kelincahan","Koordinasi","Ketahanan fisik","Ketangkasan"],3],
-["Saat melakukan gerakan handstand dalam senam lantai, harus memakai alas yang …",["Lunak","Keras","Fleksibel","Lentur","Berlubang"],0],
-["Peningkatan kebugaran jasmani dilakukan dengan merancang program latihan yang disesuaikan dengan kebutuhan …",["Waktu","Dana","Beban","Rohani","Fisik tubuh"],4],
-["Kemampuan otot atau sekelompok otot untuk menjawab rangsangan waktu secepat (sesingkat) mungkin disebut …",["Kelincahan","Kecepatan","Keseimbangan","Koordinasi","Daya ledak"],1],
-["Tidur tengkurap, kedua tangan ditekuk di samping dada, kedua kaki lurus, lalu luruskan kedua tangan dengan mengangkat badan (diulang-ulang) merupakan gerakan …",["Squat jump","Squat thrust","Back up","Push up","Sit up"],3],
-["Untuk menjaga kebugaran tubuh, perlu dilakukan olahraga teratur, namun juga diimbangi dengan …",["Banyak asupan lemak","Makan banyak","Porsi tidur sedikit","Pola makan yang dikit","Makan makanan cepat saji"],3],
-["Latihan sirkuit dengan cara lari jarak di atas 1.000 meter berguna untuk …",["Ketahanan","Keuletan","Ketepatan","Kecepatan","Kelincahan"],0],
-["Kemampuan otot untuk mengendalikan organ dan saraf otot sehingga dapat mengendalikan tubuh dengan baik disebut …",["Kecepatan","Kelincahan","Keseimbangan","Koordinasi","Ketepatan"],3],
-["Posisi badan saat melakukan pull up adalah …",["Tengkurap","Menggantung","Berbaring","Berjongkok","Telentang"],1],
-["Latihan aerobik biasa digunakan untuk meningkatkan daya tahan …",["Hati dan jantung","Hati dan paru-paru","Paru-paru dan jantung","Pankreas dan jantung","Jantung dan mata"],2],
-["Permainan melambungkan dan menangkap bola berfungsi untuk melatih …",["Koordinasi","Kecepatan","Keseimbangan","Kelincahan","Kekuatan"],0],
-["Bentuk latihan daya tahan yang dilakukan dengan lari diselingi waktu istirahat sebagai intervalnya adalah …",["Circuit training","Interval training","Speed play","Cross country","Long running"],1],
-["Dalam video latihan koreografi, transisi antarvariasi langkah kaki terlihat ragu-ragu dan sering terhenti sejenak. Prinsip dasar senam irama yang belum terpenuhi adalah …",["Rhythmic accuracy","Kelentukan (flexibility)","Kontinuitas gerak","Keseimbangan (balance)","High impact movement"],2],
-["Beberapa anggota kelompok melangkah terlalu cepat sehingga gerakan mendarat sebelum ketukan lagu. Tindakan perbaikan agar memenuhi Rhythmic Accuracy adalah …",["Mengubah lagu menjadi tempo tanpa hitungan","Menyesuaikan tempo langkah kaki agar jatuh tepat pada ketukan lagu pengiring","Menambah kecepatan langkah kaki tanpa memedulikan irama","Menghentikan alunan musik dan menggantinya dengan hitungan manual","Mengubah semua gerakan lokomotor menjadi gerakan diam di tempat"],1],
-["Kelompok A bergerak kaku seperti robot, Kelompok B mengalir anggun, luwes, dan harmonis. Unsur estetika yang membedakan Kelompok B adalah …",["Kecepatan (speed)","Keluwesan (gracefulness)","Kekuatan (strength)","Daya ledak (power)","Beban maksimal"],1],
-["Gerak berirama aerobik selama 30–45 menit meningkatkan kapasitas kerja organ vital. Manfaat utamanya adalah peningkatan kebugaran …",["Anabolik","Kardiovaskular","Kecepatan reaksi","Daya ledak otot leher","Kepadatan enamel"],1],
-["Gerak non-lokomotor meliukkan badan ke samping dan membungkuk-meregangkan pinggang paling dominan melatih …",["Kekuatan maksimal otot lengan","Kelentukan (flexibility)","Kecepatan reaksi","Ketinggian loncatan","Daya tahan anaerobik"],1],
-["Fungsi utama penggunaan matras tebal dalam senam lantai adalah …",["Mempercepat gerakan berputar pesenam","Menambah keindahan kostum pesenam","Mengurangi risiko cedera","Menggantikan peran pelatih dalam memberikan petunjuk","Menjaga agar tubuh pesenam tidak berkeringat"],2],
-["Urutan bagian tubuh yang menyentuh matras pada guling belakang (backward roll) yang benar adalah …",["Kepala, tengkuk, punggung, panggul","Panggul, pinggang, punggung, tengkuk","Tangan, dada, perut, kaki","Punggung, panggul, leher, dahi","Lutut, paha, pinggul, tangan"],1],
-["Pesenam memutar badan ke samping bertumpu bergantian pada tangan kanan, tangan kiri, kaki kiri, kaki kanan, dengan kedua kaki terbuka lurus membentuk huruf V. Nama tekniknya adalah …",["Salto","Meroda","Handspring","Round off","Kayang"],1],
-["Tujuan utama tes lari 60 meter pada TKJI adalah untuk mengukur …",["Daya tahan jantung","Kelincahan berbelok","Kecepatan","Keseimbangan dinamis","Kelenturan tungkai"],2],
-["Budi push-up 45 kali berturut-turut dalam 60 detik. Komponen kebugaran yang ditunjukkan adalah …",["Kekuatan maksimal","Daya tahan otot","Kecepatan reaksi","Kelentukan persendian","Komposisi tubuh"],1],
-["Pada guling depan dengan awalan berdiri, bagian tubuh pertama yang menyentuh matras setelah kedua telapak tangan bertumpu adalah …",["Ubun-ubun kepala","Dahi","Tengkuk (punggung bagian atas)","Punggung bagian bawah","Pinggang"],2],
-["Kesalahan yang paling sering terjadi saat guling belakang sehingga badan tidak dapat berguling sempurna adalah …",["Dagu menempel erat pada dada","Kedua lutut ditarik ke arah dada saat berguling","Telapak tangan tidak menolak kuat di samping telinga dan kepala menoleh ke samping","Posisi awal jongkok membelakangi matras","Tumit diangkat sedikit sebelum menjatuhkan panggul"],2],
-["Sikap kayang sangat efektif untuk melatih kelentukan otot bagian …",["Leher dan pergelangan kaki","Perut, punggung, dan bahu","Betis dan paha depan","Lengan bawah dan jari tangan","Otot dada bagian atas"],1],
-["Perbedaan mendasar guling lenting (neck spring) dengan guling depan biasa terletak pada adanya …",["Tumpuan menggunakan satu tangan saja","Lecutan kedua kaki ke depan atas yang dibantu tolakan kedua tangan","Posisi akhir berdiri menyamping arah gerakan","Penggunaan alat bantu peti lompat","Awalan yang dilakukan dengan cara berjalan mundur"],1],
-["Gerakan bertumpu pada kepala dan kedua telapak tangan yang membentuk segitiga sama sisi sehingga tubuh berdiri terbalik disebut …",["Handstand","Headstand","Handspring","Cartwheel","Back extension"],1],
-["Melangkahkan kaki ke samping satu langkah diikuti menutup kaki lainnya disebut …",["Marching","Single step","Double step","V-step","Grapevine"],1],
-["Langkah kaki serong depan kanan, serong depan kiri, lalu kembali ke posisi awal membentuk huruf 'V' disebut …",["Heel touch","Toe touch","V-step","Knee up","Lunge"],2],
-["Fase yang bertujuan menaikkan suhu tubuh bertahap, mempersiapkan sendi, dan mencegah cedera otot disebut …",["Cooling down (pendinginan)","Warming up (pemanasan)","Core training (latihan inti)","Stretching statis akhir","Relaksasi"],1],
-["Gerakan lengan menekuk siku di samping badan lalu mendorong kedua lengan lurus ke depan setinggi bahu disebut …",["Bicep curl","Chest press","Butterfly","Shoulder press","Lateral raise"],1],
-["Tujuan utama fase pendinginan (cooling down) adalah …",["Meningkatkan denyut nadi hingga zona maksimal","Membakar kalori lebih cepat dalam waktu singkat","Menurunkan frekuensi denyut jantung secara bertahap dan mengembalikan kondisi otot ke keadaan semula","Melatih daya ledak otot tungkai secara ekstrem","Meningkatkan ketegangan otot setelah berolahraga"],2],
-["Huruf 'I' pada prinsip FITT merupakan singkatan dari …",["Interval (waktu istirahat)","Intensity (intensitas/berat ringannya latihan)","Inspiration (inspirasi gerak)","Internal (faktor dalam tubuh)","Isometric (kontraksi statis)"],1],
-["Denyut nadi maksimal (220 − usia) orang berusia 17 tahun adalah …",["193 kali/minit","200 kali/menit","203 kali/menit","210 kali/menit","217 kali/menit"],2],
-["Perpaduan kekuatan (strength) dan kecepatan (speed) dalam satu gerakan eksplosif, seperti lompat jauh atau smash voli, disebut …",["Kelincahan (agility)","Keseimbangan (balance)","Daya ledak otot (muscular power)","Koordinasi (coordination)","Daya tahan otot (muscular endurance)"],2],
-["Latihan squat thrust (burpee tanpa lompatan) sangat efektif untuk melatih …",["Kelentukan pergelangan tangan","Kelincahan dan daya tahan tubuh secara menyeluruh","Keseimbangan statis satu kaki","Ketepatan sasaran lemparan","Kekuatan otot leher"],1],
-["Urutan yang benar kelima butir tes TKJI usia 16–19 tahun adalah …",["Lari 60 m – Gantung angkat tubuh – Baring duduk – Loncat tegak – Lari 1000/1200 m","Lari 1000/1200 m – Lari 60 m – Loncat tegak – Baring duduk – Gantung angkat tubuh","Loncat tegak – Lari 60 m – Baring duduk – Gantung angkat tubuh – Lari 1000/1200 m","Gantung angkat tubuh – Baring duduk – Lari 60 m – Loncat tegak – Lari 1000/1200 m","Baring duduk – Gantung angkat tubuh – Loncat tegak – Lari 60 m – Lari 1000/1200 m"],0],
-["Berdiri dengan satu kaki, kaki lainnya ditekuk menempel lutut kaki tumpu, kedua tangan direntangkan, bertujuan melatih …",["Keseimbangan dinamis","Keseimbangan statis","Kecepatan reaksi","Daya ledak tungkai","Kelincahan"],1],
-["Latihan lari bolak-balik memindahkan benda pada jarak 4 x 10 meter disebut …",["Squat jump","Shuttle run","Vertical jump","Fartlek","Cooper test"],1],
-["Metode latihan daya tahan dari Swedia yang berarti 'bermain-main dengan kecepatan' disebut …",["Fartlek","Weight training","Plyometric","Isotonic training","Calisthenics"],0],
-["Rumus IMT (Indeks Massa Tubuh) adalah …",["Berat badan (kg) dibagi Tinggi badan (cm)","Berat badan (kg) dibagi Tinggi badan kuadrat (m²)","Tinggi badan (m) dibagi Berat badan kuadrat (kg²)","Berat badan (kg) dikali Tinggi badan (m)","Lingkar pinggang (cm) dibagi Berat badan (kg)"],1],
-["Latihan back up (mengangkat dada dari lantai dalam posisi telungkup, tangan di belakang kepala) bertujuan memperkuat otot …",["Perut bagian bawah (abdominal)","Punggung bagian bawah (erector spinae)","Dada bagian atas (pectoralis)","Lengan depan (biceps)","Tungkai bawah (gastrocnemius)"],1]
-]},
-{id:'indo',title:'Latihan Ujian Bahasa Indonesia',sub:'Teks Argumentasi & Drama • 50 soal pilihan ganda • 60 menit',minutes:60,
-q:[
-["Apa tujuan utama dari pembuatan teks argumentasi?", ["Menceritakan kisah fiksi secara kronologis", "Memaparkan langkah-langkah membuat sesuatu", "Meyakinkan pembaca agar setuju dengan pandangan penulis", "Mendeskripsikan suatu objek secara mendetail", "Menggambarkan suasana tempat kejadian"], 2],
-["Bagian struktur teks argumentasi yang berisi pendapat atau isu dasar yang disoroti disebut...", ["Argumen", "Tesis (Pendapat/Isu)", "Penegasan ulang", "Simpulan", "Rekomendasi"], 1],
-["Bukti atau alasan yang digunakan oleh penulis untuk memperkuat tesis dalam teks argumentasi terdapat pada bagian...", ["Tesis", "Pendahuluan", "Argumen (Bukti/Alasan)", "Penegasan ulang", "Uraian opini"], 2],
-["Bagian akhir teks argumentasi yang bertujuan untuk menegaskan kembali pendapat atau argumen yang telah disampaikan adalah...", ["Tesis", "Argumen", "Penegasan ulang", "Abstrak", "Orientasi"], 2],
-["Pernyataan yang berupa peristiwa/kejadian nyata, memiliki data/angka yang valid, serta bersumber dari lembaga resmi dikategorikan sebagai...", ["Opini", "Fakta", "Asumsi", "Prediksi", "Protes"], 1],
-["Ciri utama dari kalimat fakta adalah...", ["Bersifat subjektif dan belum pasti", "Menggunakan kata kunci seperti \"sebaiknya\" atau \"sepertinya\"", "Mengandung pendapat pribadi penulis", "Bersifat objektif dan dapat divalidasi kebenarannya", "Berisi anjuran yang tidak berdasar data"], 3],
-["Pernyataan yang berupa pendapat, pandangan, atau sikap penulis terhadap suatu masalah dan bersifat subjektif disebut...", ["Fakta", "Data valid", "Opini", "Statistik resmi", "Bukti autentik"], 2],
-["Kata kunci yang sering ditemukan dalam kalimat opini adalah...", ["\"Berdasarkan data BPS tahun 2024...\"", "\"Tercatat 9,9 juta jiwa...\"", "\"Sebaiknya, perlu, diperkirakan, tampaknya...\"", "\"Sumber resmi menyatakan bahwa...\"", "\"Hasil penelitian laboratorium menunjukkan...\""], 2],
-["Perhatikan kalimat berikut: \"Laporan BPS 2024 mencatat 9,9 juta anak gen Z di Indonesia berada di kategori NEETs.\" Kalimat tersebut merupakan contoh...", ["Opini penulis", "Fakta", "Asumsi pribadi", "Harapan masa depan", "Kritik sosial"], 1],
-["Perhatikan kalimat berikut: \"Lulusan SMK jurusan teknik akan jauh lebih bertahan menghadapi ancaman pengangguran Gen Z karena punya skill part praktis yang tidak bisa digantikan oleh AI.\" Kalimat tersebut termasuk...", ["Fakta empiris", "Kalimat opini", "Data statistik valid", "Bukti mutlak", "Laporan resmi lembaga"], 1],
-["Ciri kebahasaan dalam teks argumentasi yang menggunakan bahasa lugas berarti menggunakan makna...", ["Kias", "Denotatif (makna sebenarnya)", "Konotatif", "Sindiran", "Ambigu"], 1],
-["Bahasa yang bersifat persuasif dalam teks argumentasi bertujuan untuk...", ["Menggugah atau membujuk pembaca", "Menghibur penonton dengan lelucon", "Memberikan petunjuk arah", "Melaporkan berita secara kaku", "Menjelaskan rumus matematika"], 0],
-["Struktur teks argumentasi yang baik umumnya terdiri atas...", ["Pendahuluan, komplikasi, resolusi", "Tesis, argumen, penegasan ulang", "Orientasi, urutan peristiwa, koda", "Abstraksi, orientasi, krisis", "Pernyataan umum, aspek yang dilaporkan"], 1],
-["Uraian fakta dalam struktur teks argumentasi berfungsi sebagai...", ["Pengantar cerita fiksi", "Pengembangan tesis yang bersifat objektif dan didukung data akurat", "Penjelas watak tokoh drama", "Petunjuk pementasan teater", "Latar belakang penulis drama"], 1],
-["Uraian opini dalam teks argumentasi biasanya bersifat...", ["Mutlak dan pasti benar", "Subjektif dan perlu didukung data lebih lanjut", "Selalu berdasarkan hasil sensus nasional", "Berupa angka statistik kependudukan", "Netral tanpa sudut pandang"], 1],
-["Penanda argumen yang baik dalam sebuah teks ditandai dengan adanya...", ["Data dan fakta yang mendukung", "Dialog antar tokoh cerita", "Petunjuk laku panggung", "Alur mundur cerita", "Penokohan antagonis"], 0],
-["Manakah di bawah ini yang bukan merupakan ciri teks argumentasi?", ["Bertujuan meyakinkan pembaca", "Menyertakan bukti dan alasan", "Menggunakan bahasa lugas", "Diakhiri dengan penegasan ulang", "Menceritakan khayalan atau fantasi murni"], 4],
-["Jika penulis ingin menyusun argumen yang kuat, hal utama yang harus disertakan adalah...", ["Pendapat pribadi tanpa batas", "Data atau angka yang valid dari lembaga resmi", "Kalimat perintah yang keras", "Alur cerita yang mengharukan", "Pantun atau puisi lama"], 1],
-["Perbedaan utama antara fakta dan opini terletak pada...", ["Panjang pendeknya kalimat", "Keberadaan bukti objektif versus sifat subjektif pandangan", "Penggunaan kata sambung waktu", "Jumlah paragraf dalam teks", "Jenis huruf yang digunakan"], 1],
-["Dalam konteks teks argumentasi, fungsi dari penegasan ulang di bagian akhir adalah...", ["Memperkenalkan masalah baru", "Merangkum dan memperkuat kembali tesis yang telah dibuktikan", "Menutup cerita dengan akhir bahagia", "Memberikan daftar pustaka", "Menyajikan dialog penutup"], 1],
-["Apa yang dimaksud dengan drama dalam karya sastra?", ["Cerita naratif yang hanya dibaca dalam hati", "Karya sastra yang diceritakan melalui dialog dan dipentaskan di atas panggung", "Tulisan ilmiah berdasarkan eksperimen laboratorium", "Karangan bebas yang berisi pandangan hidup seseorang", "Kumpulan puisi pujian kepada alam"], 1],
-["Jenis drama berdasarkan isi ceritanya yang berakhir dengan kesedihan mendalam disebut...", ["Komedi", "Tragedi", "Melodrama", "Tragikomedi", "Opera"], 1],
-["Drama yang isinya menggambarkan kisah lucu atau jenaka dinamakan...", ["Tragedi", "Komedi", "Melodrama", "Pantomim", "Monolog"], 1],
-["Perpaduan antara unsur tragis dan komedi dalam satu naskah drama disebut...", ["Komedi situasi", "Melodrama", "Tragikomedi", "Opera", "Farce"], 2],
-["Jenis drama yang penekanan emosinya bersifat berlebihan (dramatisir) adalah...", ["Tragedi", "Melodrama", "Komedi", "Pantomim", "Dagelan"], 1],
-["Drama musikal di mana seluruh atau sebagian besar dialognya disajikan melalui nyanyian (lagu) disebut...", ["Opera", "Pantomim", "Monolog", "Drama radio", "Drama televisi"], 0],
-["Berdasarkan bentuk penyajiannya, drama yang bersumber dari cerita nyata disebut...", ["Nonrealis (adegan imajinatif)", "Realis", "Absurd", "Fantasi", "Fiksi ilmiah"], 1],
-["Drama nonrealis ditandai dengan...", ["Cerita yang kaku berdasarkan sejarah mutlak", "Adegan yang bersifat imajinatif", "Penggunaan data statistik resmi", "Pemaparan fakta sosial secara apa adanya", "Tidak adanya unsur seni sama sekali"], 1],
-["Pertunjukan drama yang dilakukan oleh satu orang berbicara sendiri (panjang lebar) tanpa lawan bicara disebut...", ["Dialog", "Monolog", "Pantomim", "Prolog", "Epilog"], 1],
-["Media pertunjukan drama yang hanya mengandalkan gerak tubuh tanpa menggunakan dialog sama sekali adalah...", ["Drama panggung", "Pantomim", "Drama radio", "Drama televisi", "Opera"], 1],
-["Drama yang disiarkan khusus melalui media suara (audio) tanpa visual penonton melihat langsung adalah...", ["Drama panggung", "Drama radio", "Drama televisi", "Drama digital", "Teater musikal"], 1],
-["Unsur intrinsik drama yang berkaitan dengan gagasan atau ide dasar cerita disebut...", ["Tokoh", "Tema", "Alur", "Latar", "Amanat"], 1],
-["Pesan moral yang ingin disampaikan oleh pengarang melalui cerita drama disebut...", ["Tema", "Amanat", "Penokohan", "Konflik", "Setting"], 1],
-["Tokoh dalam drama yang berwatak jahat atau menentang tokoh utama dinamakan tokoh...", ["Protagonis", "Antagonis", "Tritagonis", "Figuran", "Pembantu"], 1],
-["Tokoh penengah yang sering kali menjadi pendukung atau penasihat dalam konflik drama disebut...", ["Protagonis", "Antagonis", "Tritagonis", "Tokoh utama", "Peran pembantu"], 2],
-["Unsur latar (setting) dalam drama meliputi...", ["Tempat, waktu, dan suasana kejadian", "Nama lengkap dan alamat pengarang", "Jumlah babak dan harga tiket", "Judul lagu pengiring", "Pendapatan penonton"], 0],
-["Percakapan atau dialog antar tokoh dalam naskah drama berfungsi untuk...", ["Menjelaskan rumus ilmiah", "Mengungkapkan watak, konflik, dan jalannya cerita", "Menyusun laporan statistik kependudukan", "Menghitung jumlah kata dalam naskah", "Menentukan jenis fakta dan opini"], 1],
-["Apa yang dimaksud dengan \"petunjuk laku\" (stage directions) dalam naskah drama?", ["Daftar nama penonton teater", "Catatan pengarang mengenai gerak-gerik, mimik, atau keadaan panggung (contoh: Kayla: (menghela napas))", "Harga tiket pertunjukan", "Lagu pembuka pementasan", "Biografi sutradara"], 1],
-["Unsur ekstrinsik drama yang berasal dari latar belakang kehidupan penulisnya sendiri adalah...", ["Latar belakang pengarang", "Nilai sosial budaya", "Agama/kepercayaan yang dianut pengarang", "Struktur intrinsik cerita", "Jumlah babak pementasan"], 0],
-["Nilai yang terkandung dalam naskah drama yang berkaitan dengan norma hidup bermasyarakat, adat istiadat, dan kebiasaan disebut nilai...", ["Agama", "Sosial budaya", "Moral pribadi", "Estetika", "Politik"], 1],
-["Manakah persamaan utama antara teks argumentasi dan naskah drama?", ["Keduanya sama-sama menyampaikan gagasan atau pesan kepada pembaca/penonton", "Keduanya wajib menggunakan bentuk dialog", "Keduanya berisi data sensus BPS yang kaku", "Keduanya merupakan karangan fiksi murni", "Keduanya tidak memiliki struktur penulisan"], 0],
-["Dalam menulis teks argumentasi, penulis menyajikan argumen secara logis. Sedangkan dalam drama, konflik disajikan secara dramatis melalui...", ["Tabel data statistik", "Dialog dan interaksi antar tokoh", "Penegasan ulang di paragraf akhir", "Kalimat fakta dari lembaga resmi", "Angka persentase pengangguran"], 1],
-["Jika sebuah teks membahas isu sosial mengenai dampak kecerdasan buatan (AI) terhadap tenaga kerja menggunakan data valid, teks tersebut tergolong...", ["Naskah drama tragedi", "Teks argumentasi", "Drama musikal", "Pantomim komedi", "Monolog nonrealis"], 1],
-["Perhatikan unsur-unsur berikut: (1) Tesis, (2) Dialog, (3) Argumen, (4) Petunjuk laku, (5) Penegasan ulang. Unsur yang merupakan bagian dari struktur teks argumentasi adalah nomor...", ["(1), (3), dan (5)", "(2), (4), dan (5)", "(1), (2), dan (3)", "(3), (4), dan (5)", "(2), (3), dan (4)"], 0],
-["Perhatikan unsur-unsur berikut: (1) Tema, (2) Fakta, (3) Tokoh, (4) Opini, (5) Amanat. Manakah yang merupakan unsur intrinsik drama?", ["(1), (3), dan (5)", "(2) dan (4)", "(1), (2), dan (4)", "Semua benar", "Tidak ada yang benar"], 0],
-["Kalimat manakah yang paling tepat jika dimasukkan ke dalam bagian \"Tesis\" sebuah teks argumentasi bertema pendidikan?", ["Kayla menatap layar ponselnya sambil menghela napas.", "Pendidikan karakter berbasis teknologi saat ini menjadi fondasi krusial yang mendesak untuk diterapkan di sekolah-sekolah.", "Tokoh utama dalam drama tersebut bernama Budi.", "Ketuk pintu tiga kali sebelum memasuki ruangan.", "Suasana panggung mendadak gelap gulita."], 1],
-["Ketika seorang penulis drama ingin menyampaikan pesan moral mengenai pentingnya kejujuran, dalam unsur intrinsik drama hal itu disebut sebagai...", ["Tesis", "Amanat", "Fakta empiris", "Penegasan ulang", "Data valid"], 1],
-["Ciri kebahasaan teks argumentasi yang menggunakan kata-kata bermakna lugas bertujuan agar pembaca...", ["Tidak salah tafsir dan memahami informasi secara langsung apa adanya", "Merasa terhibur oleh lelucon para tokoh", "Membayangkan suasana panggung teater", "Mengetahui petunjuk laku pementasan", "Menangis karena kisah tragis"], 0],
-["Dalam pementasan drama, \"petunjuk laku\" ditulis di dalam naskah biasanya dengan menggunakan tanda...", ["Kurung siku atau tanda kurung biasa (misal: tersenyum / menghela napas)", "Tanda petik ganda di awal kalimat ilmiah", "Titik koma pada akhir babak", "Angka statistik resmi BPS", "Garis bawah pada teks opini"], 0],
-["Mengapa penguasaan materi Fakta dan Opini sangat penting dalam menyusun Teks Argumentasi?", ["Karena fakta berfungsi sebagai data valid penguat argumen, sedangkan opini adalah sudut pandang penulis yang harus dibuktikan", "Karena fakta dan opini adalah syarat mutlak menulis naskah drama tragedi", "Karena opini tidak boleh ada sama sekali dalam teks argumentasi", "Karena fakta hanya bersifat khayalan semata", "Karena drama memerlukan data BPS untuk menentukan alur cerita"], 0]
-]},
-{id:'rpl',title:'Konsentrasi Rekayasa Perangkat Lunak',sub:'PHP Form Handling, Modularitas, Sanitasi, Validasi & XSS • 50 Soal • 60 Menit',minutes:60,
-q:[
-["Apa perbedaan utama antara halaman statis (HTML saja) dan halaman dinamis (PHP)?", ["Halaman dinamis dijalankan langsung oleh browser klien tanpa bantuan server.", "Halaman statis dapat mengubah isinya secara otomatis berdasarkan waktu atau data pengguna.", "Halaman dinamis disusun oleh server menggunakan PHP sebelum dikirimkan ke browser sebagai HTML murni.", "Halaman statis menggunakan ekstensi .php sedangkan halaman dinamis menggunakan .html.", "Tidak ada perbedaan performa antara halaman statis dan dinamis."], 2],
-["Mengapa berkas yang mengandung kode PHP tidak dapat dijalankan dengan menggunakan ekstensi Live Server atau diklik dua kali (file://) di browser?", ["Karena browser memerlukan koneksi internet yang cepat untuk membaca kode PHP.", "Karena PHP adalah bahasa sisi server (server-side) yang membutuhkan web server seperti Apache (XAMPP) untuk memprosesnya.", "Karena Live Server hanya mendukung bahasa JavaScript versi ES6 ke atas.", "Karena ekstensi berkas PHP harus diubah terlebih dahulu menjadi .js.", "Karena kode PHP memerlukan database MySQL yang harus menyala setiap saat."], 1],
-["Manakah pernyataan yang benar mengenai perbedaan antara variabel di JavaScript dan PHP?", ["Variabel PHP diawali dengan tanda dolar ($) dan tidak memerlukan kata kunci seperti let atau const.", "Variabel JavaScript menggunakan tanda dolar ($) sedangkan PHP menggunakan var.", "Variabel PHP bersifat dinamis tetapi harus dideklarasikan dengan tipe datanya terlebih dahulu secara ketat (strongly typed).", "Penulisan nama variabel di PHP bersifat case-insensitive (huruf besar dan kecil dianggap sama).", "Di PHP, penugasan nilai menggunakan tanda panah (->)."], 0],
-["Perhatikan potongan kode berikut:\n\n$nama = \"Budi\";\necho 'Halo, $nama';\n\nApa hasil keluaran dari kode tersebut di browser?", ["Halo, Budi", "Halo, $nama", "Error: Undefined variable nama", "Budi", "Halo, Budi!"], 1],
-["Apa fungsi utama dari prinsip pemrograman DRY (Don't Repeat Yourself) dalam pembuatan website modular?", ["Menghindari penggunaan fungsi bawaan PHP agar kode lebih cepat.", "Menulis ulang kode navbar dan footer di setiap halaman agar lebih aman.", "Menuliskan bagian kode yang berulang (seperti navbar atau footer) sekali saja di berkas terpisah agar mudah dikelola dan diubah.", "Memaksa seluruh kode program ditulis dalam satu berkas tunggal.", "Mengganti semua bahasa JavaScript dengan skrip PHP murni."], 2],
-["Apa perbedaan mendasar antara fungsi include dan require saat menyertakan berkas lain di PHP?", ["include akan menghentikan eksekusi skrip (Fatal Error) jika berkas tidak ditemukan, sedangkan require hanya memberikan Warning.", "require akan menghentikan eksekusi skrip (Fatal Error) jika berkas tidak ditemukan, sedangkan include hanya memberikan Warning dan melanjutkan halaman.", "include hanya bisa digunakan untuk berkas konfigurasi, sedangkan require untuk HTML.", "require_once dan include memiliki fungsi yang persis sama tanpa perbedaan.", "include secara otomatis mengenkripsi isi berkas yang disertainya."], 1],
-["Mengapa penggunaan require_once sangat disarankan saat memuat berkas fungsi (fungsi.php) atau konfigurasi (config.php)?", ["Agar peramban web memuat halaman lebih cepat dua kali lipat.", "Untuk mencegah terjadinya error Fatal error: Cannot redeclare akibat berkas fungsi dimuat berulang kali.", "Karena require_once dapat memperbaiki otomatis kesalahan sintaks pada berkas target.", "Karena require_once otomatis mengubah metode pengiriman dari GET menjadi POST.", "Agar variabel global dapat diakses di dalam fungsi tanpa parameter."], 1],
-["Konstanta dalam PHP didefinisikan menggunakan fungsi define(). Manakah ciri khas konstanta yang membedakannya dengan variabel biasa?", ["Nilainya dapat diubah kapan saja di tengah program.", "Namanya diawali dengan tanda dolar ($).", "Nilainya tetap (tidak dapat diubah) setelah didefinisikan dan dipanggil tanpa tanda $.", "Hanya dapat digunakan di dalam fungsi tertentu.", "Harus bertipe data array asosiatif."], 2],
-["Manakah konstanta bawaan PHP yang berisi path direktori absolut dari berkas yang sedang dieksekusi, sehingga sangat aman digunakan untuk path require?", ["__FILE__", "__DIR__", "$_SERVER", "PATH_ABSOLUTE", "BASE_URL"], 1],
-["Jika sebuah struktur template modular memisahkan bagian atas ke header.php dan bagian bawah ke footer.php, tag HTML manakah yang biasanya dibuka di header dan ditutup di footer?", ["<head> dan <title>", "<html>, <body>, dan <main>", "<form> dan <input>", "<table>, <tr>, dan <td>", "<script> dan <style>"], 1],
-["Perhatikan potongan fungsi PHP berikut:\n\nfunction hitungLuas($sisi) {\n    return $sisi * $sisi;\n}\n\nApa perbedaan mendasara antara penggunaan return dan echo di dalam fungsi?", ["echo menghentikan fungsi seketika, sedangkan return mencetak ke layar.", "return mengembalikan nilai ke pemanggil fungsi agar dapat disimpan atau diolah lagi, sedangkan echo langsung mencetak teks ke halaman.", "return hanya boleh digunakan untuk tipe data string, sedangkan echo untuk integer.", "echo membuat variabel bersifat global, sedangkan return lokal.", "Tidak ada perbedaan fungsional antara keduanya."], 1],
-["Mengapa variabel yang dideklarasikan di luar fungsi (global) tidak bisa diakses secara langsung di dalam fungsi PHP?", ["Karena PHP menerapkan sistem variable scope (cakupan variabel) yang terisolasi di dalam fungsi.", "Karena variabel global otomatis dihapus oleh memori server saat fungsi dibuat.", "Karena penulisan nama variabel di dalam fungsi harus menggunakan huruf besar.", "Karena fungsi PHP hanya menerima parameter bertipe array.", "Karena pembatasan dari protokol HTTP."], 0],
-["Bagaimana cara yang benar untuk mengakses elemen array asosiatif dengan kunci nama dari variabel $murid = ['nama' => 'Budi', 'kelas' => 'XI RPL'];?", ["$murid[0]", "$murid.nama", "$murid['nama']", "$murid->nama", "array_value($murid, 'nama')"], 2],
-["Fungsi bawaan PHP manakah yang digunakan untuk menghitung jumlah total elemen di dalam sebuah array?", ["strlen()", "sizeof_array()", "count()", "total()", "length()"], 2],
-["Perhatikan fungsi berikut:\n\nfunction sapa($nama, $sapaan = 'Halo') {\n    return \"$sapaan, $nama!\";\n}\necho sapa('Ani');\n\nApa hasil cetak dari kode di atas?", ["Halo, Ani!", "Selamat pagi, Ani!", "Ani, Halo!", "Error: Missing argument 2", "$sapaan, Ani!"], 0],
-["Manakah pernyataan yang paling tepat mengenai perbedaan metode pengiriman data GET dan POST pada form HTML?", ["GET mengirimkan data melalui badan permintaan (request body), sedangkan POST melalui URL.", "GET terlihat pada alamat URL dan riwayat browser serta dapat di-bookmark, sedangkan POST mengirim data tersembunyi di dalam badan permintaan.", "POST aman dari segala bentuk manipulasi data oleh pengguna, sedangkan GET sangat berbahaya.", "GET digunakan untuk form login dan pendaftaran, sedangkan POST untuk pencarian data.", "POST tidak memerlukan atribut name pada elemen input."], 1],
-["Variabel superglobal apakah di dalam PHP yang menampung seluruh data kiriman dari form dengan metode POST?", ["$_GET", "$_POST", "$_REQUEST", "$_SERVER", "$_FILES"], 1],
-["Bagaimana cara mendeteksi di dalam skrip PHP bahwa sebuah form telah dikirimkan oleh pengguna menggunakan metode POST?", ["if (isset($_POST))", "if (!empty($_GET))", "if ($_SERVER['REQUEST_METHOD'] === 'POST')", "if (submit_status() == true)", "if (count($_POST) > 0)"], 2],
-["Mengapa penulisan atribut action pada form HTML sangat disarankan dikosongkan (action=\"\") alih-alih menggunakan action=\"<?= $_SERVER['PHP_SELF'] ?>\"?", ["Karena action=\"\" mempercepat waktu muat server.", "Karena $_SERVER['PHP_SELF'] dapat dimanipulasi melalui URL oleh penyerang untuk melancarkan serangan XSS (Cross-Site Scripting).", "Karena action=\"\" otomatis mengubah metode menjadi POST.", "Karena $_SERVER['PHP_SELF'] sudah dihapus pada versi PHP 8.x.", "Karena action=\"\" wajib diisi dalam standar HTML5."], 1],
-["Apa potensi masalah yang terjadi jika kita mengakses elemen array $_POST['nama'] secara langsung tanpa pemeriksaan, ketika kolom tersebut tidak dikirimkan oleh form?", ["Halaman web akan otomatis terhapus dari server.", "Muncul pesan peringatan Warning: Undefined array key \"nama\".", "Terjadi Parse Error yang menghentikan seluruh program PHP.", "Data otomatis tersimpan sebagai nilai boolean false.", "Browser akan melakukan refresh secara terus-menerus."], 1],
-["Operator apakah dalam PHP yang berfungsi sebagai null coalescing operator (sangat berguna untuk memberikan nilai cadangan jika key array tidak ada)?", ["?:", "??", "&&", "===", "@"], 1],
-["Manakah fungsi pemeriksaan di PHP yang mengembalikan nilai true jika suatu variabel bernilai kosong, tetapi memiliki kelemahan karena menganggap angka 0 sebagai kosong?", ["isset()", "empty()", "is_null()", "is_numeric()", "is_string()"], 1],
-["Manakah fungsi pemeriksaan variabel di PHP yang menghasilkan nilai true hanya jika variabel tersebut sudah diset dan tidak bernilai null (termasuk angka 0 tetap dianggap ada)?", ["empty()", "isset()", "is_blank()", "strlen()", "eval()"], 1],
-["Apa yang dikirimkan ke PHP oleh elemen <input type=\"checkbox\" name=\"setuju\" value=\"ya\"> apabila pengguna tidak mencentang kotak tersebut saat form dikirim?", ["Nilai string 'off'", "Nilai boolean false", "Kolom kunci setuju sama sekali tidak dikirimkan ke dalam array $_POST.", "Nilai angka 0", "Nilai string kosong \"\""], 2],
-["Apa yang dikirimkan ke PHP jika sebuah elemen <select> memiliki beberapa <option> pilihan tetapi tidak diberikan atribut value pada tag option-nya (contoh: <option>XI RPL</option>)?", ["Nilai indeks angka dari option tersebut.", "Teks yang berada di dalam tag option (misal: \"XI RPL\").", "Nilai default null.", "Selalu mengirimkan string kosong.", "Memicu error Undefined index."], 1],
-["Apa perbedaan utama antara sanitasi dan validasi input data pengguna?", ["Sanitasi merapikan atau membersihkan data (misal: buang spasi), sedangkan validasi memeriksa apakah data sudah sesuai dengan aturan yang ditetapkan.", "Sanitasi hanya dilakukan di sisi JavaScript, sedangkan validasi di sisi server.", "Validasi menghapus tag HTML berbahaya, sedangkan sanitasi menolak angka negatif.", "Sanitasi berfungsi sebagai pengganti total dari teknik escaping.", "Tidak ada perbedaan, keduanya adalah proses yang sama persis."], 0],
-["Mengapa validasi data di sisi browser (seperti atribut required, type=\"email\", dan maxlength) tidak boleh diandalkan sebagai satu-satunya sistem keamanan utama?", ["Karena browser modern tidak mendukung validasi HTML5.", "Karena pengguna dapat dengan mudah mematikan validasi atau menghapus atribut lewat fitur Developer Tools (F12) di browser.", "Karena validasi browser hanya bekerja pada metode GET.", "Karena skrip JavaScript wajib mendahului validasi HTML.", "Karena validasi browser menyebabkan server mengalami overload."], 1],
-["Fungsi bawaan PHP manakah yang digunakan untuk mencegah serangan XSS (Cross-Site Scripting) dengan cara mengubah karakter khusus HTML (seperti <, >, &, \", ') menjadi entitas HTML?", ["strip_tags()", "htmlspecialchars()", "md5()", "urlencode()", "filter_var()"], 1],
-["Mengapa saat menggunakan fungsi htmlspecialchars() untuk keamanan atribut HTML (seperti value=\"...\"), kita wajib menyertakan parameter ENT_QUOTES secara eksplisit?", ["Agar fungsi dapat berjalan di bawah versi PHP 5 saja.", "Agar tanda kutip ganda (\") dan tanda kutip tunggal (') ikut diubah, sehingga mencegah penyerang menutup atribut value lebih awal.", "Agar spasi ganda di dalam teks otomatis dihapus.", "Agar huruf kapital diubah menjadi huruf kecil.", "Untuk mengaktifkan mode enkripsi AES-256."], 1],
-["Perhatikan fungsi sanitasi nama berikut:\n\n$nama = trim($nama);\n$nama = preg_replace('/\s+/', ' ', $nama);\n$nama = mb_convert_case($nama, MB_CASE_TITLE, 'UTF-8');\n\nApa fungsi dari perintah mb_convert_case($nama, MB_CASE_TITLE, 'UTF-8')?", ["Mengubah semua huruf menjadi huruf kecil (lowercase).", "Mengubah semua huruf menjadi huruf kapital (uppercase).", "Mengubah huruf awal setiap kata menjadi kapital (Title Case).", "Menghapus semua karakter selain huruf dan angka.", "Menghitung jumlah total karakter Unicode dalam string."], 2],
-["Apa yang dimaksud dengan teknik Whitelist dalam proses validasi data form (misalnya pada pilihan kelas atau radio button)?", ["Menerima segala jenis input dari pengguna tanpa pengecekan.", "Menolak semua data yang dikirim menggunakan metode POST.", "Hanya menerima nilai input jika nilainya benar-benar terdaftar di dalam daftar pilihan sah yang telah ditentukan sebelumnya oleh sistem.", "Mengubah input teks menjadi format huruf putih.", "Menyembunyikan pesan error dari layar pengguna."], 2],
-["Perhatikan fungsi filter bawaan PHP berikut:\n\n$umur = filter_var($input, FILTER_VALIDATE_INT, [\n    'options' => ['min_range' => 15, 'max_range' => 20]\n]);\n\nJika pengguna memasukkan angka 0 (nol) dan ternyata angka 0 tersebut valid secara aturan rentang, apa hasil kembalian dari filter_var jika dibandingkan secara longgar, dan mengapa kita harus membandingkannya dengan === false?", ["Karena 0 bersifat falsy, jika dibandingkan dengan == false akan dianggap gagal, padahal nilai 0 adalah sah.", "Karena filter_var selalu mengembalikan string untuk tipe data integer.", "Karena filter_var memicu peringatan Notice jika bernilai nol.", "Karena angka 0 otomatis diubah menjadi null oleh PHP 8.", "Tidak ada jebakan, 0 selalu bernilai true."], 0],
-["Pola Ekspresi Reguler (Regex) /^08[0-9]{8,11}$/ pada validasi nomor HP berfungsi untuk memastikan bahwa:", ["Nomor HP bebas ditulis dengan huruf maupun angka.", "Nomor HP harus diawali dengan \"08\" dan total panjang seluruh digit adalah 10 sampai 13 angka.", "Nomor HP wajib berawalan \"+62\" dengan panjang minimal 12 digit.", "Nomor HP tidak boleh mengandung angka nol.", "Nomor HP hanya terdiri dari tepat 8 digit angka."], 1],
-["Apa tujuan utama dari penerapan Old Input (mengisi ulang form) saat validasi server gagal?", ["Agar penyerang dapat mencuri data sesi pengguna lain.", "Agar pengguna tidak perlu mengetik ulang seluruh data isian yang sudah benar ketika ada satu kolom yang mengalami kesalahan validasi.", "Agar data form dapat langsung tersimpan permanen di database tanpa validasi ulang.", "Memaksa browser melakukan cache halaman selamanya.", "Menghilangkan kebutuhan tombol Reset pada form HTML."], 1],
-["Elemen formulir manakah yang tidak boleh diisi ulang menggunakan teknik old input demi alasan keamanan data?", ["Input teks biasa (type=\"text\")", "Textarea", "Password (type=\"password\")", "Pilihan dropdown (<select>)", "Kotak centang (<checkbox>)"], 2],
-["Manakah pola penyimpanan pesan error yang paling rapi dan disarankan dalam arsitektur form handling PHP?", ["Mencetak pesan error menggunakan echo langsung di tengah fungsi validasi.", "Mengumpulkan semua pesan error ke dalam satu array asosiatif (misal: $errors['nama'] = 'Pesan error';), di mana kunci array adalah nama kolom form.", "Menyimpan pesan error ke dalam berkas teks eksternal secara permanen.", "Menggunakan variabel global tunggal $GLOBALS['error'].", "Memunculkan jendela alert JavaScript secara otomatis."], 1],
-["Ketika sebuah form divalidasi, mengapa kita menggunakan struktur if ... elseif ... else ketimbang menggunakan beberapa blok if terpisah untuk satu kolom yang sama?", ["Agar kolom tersebut dapat menampilkan banyak pesan error sekaligus dalam waktu bersamaan.", "Agar pemeriksaan berhenti pada aturan pertama yang gagal, sehingga setiap kolom hanya menampilkan satu pesan error yang paling utama.", "Karena blok if terpisah memicu error Parse Syntax.", "Karena struktur elseif mempercepat kecepatan eksekusi proses server sebesar 50%.", "Agar nilai old input tidak terhapus."], 1],
-["Apa kepanjangan dari ancaman keamanan XSS, dan bagaimana cara kerjanya secara umum?", ["X-SQL Server Security - Pencurian data tabel basis data secara langsung.", "Cross-Site Scripting - Penyerang menyisipkan skrip berbahaya (seperti JavaScript) ke dalam halaman web yang kemudian dieksekusi oleh browser pengunjung lain.", "XML Session Stealing - Manipulasi token sesi melalui berkas XML.", "Cross-Server Style - Perubahan lembar gaya CSS situs secara ilegal.", "Execution Script System - Gangguan layanan akibat lonjakan trafik bot."], 1],
-["Perhatikan fungsi berikut yang digunakan untuk menampilkan isi alasan dari pengguna di halaman sukses:\n\necho nl2br(e($data['alasan']));\n\nMengapa urutan pemanggilan nl2br(e(...)) harus e() dulu baru nl2br(), dan bukan sebaliknya?", ["Karena jika dibalik, tag <br> yang dihasilkan oleh nl2br akan ikut dibersihkan (di-escape) oleh e() sehingga tampil sebagai teks mentah di layar.", "Karena nl2br tidak bisa menerima parameter string dari fungsi lain.", "Karena e() wajib diletakkan di baris terakhir skrip PHP.", "Urutan tidak berpengaruh sama sekali terhadap hasil akhir.", "Agar fungsi nl2br dapat mendeteksi spasi ganda."], 0],
-["Apa fungsi dari atribut tambahan novalidate pada tag pembuka <form method=\"post\" action=\"\" novalidate>?", ["Menonaktifkan pengiriman data form secara permanen.", "Mematikan validasi bawaan yang disediakan oleh browser, sehingga kita dapat menguji secara leluasa apakah fungsi validasi di sisi server berjalan dengan benar.", "Mengubah metode pengiriman form menjadi enkripsi SSL.", "Mencegah peramban menampilkan peringatan Pop-up.", "Mengizinkan form dikirim tanpa tombol submit."], 1],
-["Perhatikan potongan kode pemeriksaan berikut:\n\n$hp = '08123456789';\nif ($hp !== '' && !preg_match('/^08[0-9]{8,11}$/', $hp)) {\n    $error = \"Nomor HP tidak valid.\";\n} else {\n    $error = \"Valid\";\n}\n\nJika variabel $hp bernilai string kosong \"\", apa hasil dari variabel $error berdasarkan logika di atas?", ["Nomor HP tidak valid.", "Valid", "Terjadi error Undefined variable", "Skrip berhenti berjalan", "Mengembalikan nilai false"], 1],
-["Perhatikan fungsi validasi panjang teks berikut:\n\n$alasan = \"Belajar pemrograman web\";\n$panjang = mb_strlen($alasan);\n\nMengapa pada teks yang mungkin mengandung karakter khusus atau multibyte (seperti huruf beraksen/Unicode) disarankan menggunakan mb_strlen() alih-alih strlen() biasa?", ["Karena strlen() hanya menghitung jumlah byte, bukan jumlah karakter visual yang sebenarnya, sehingga rentan salah pada teks multibyte.", "Karena strlen() sudah dihapus sejak PHP versi 7.", "Karena mb_strlen() berjalan 10 kali lebih cepat daripada strlen().", "Karena strlen() otomatis mengubah huruf menjadi kapital.", "Tidak ada perbedaan, keduanya menghasilkan nilai yang selalu identik."], 0],
-["Perhatikan potongan kode template menu berikut di header.php:\n\n<?php foreach ($daftar_menu as $kunci => $menu): ?>\n    <a href=\"<?= e($menu['berkas']) ?>\" class=\"<?= kelasMenu($kunci, $menu_aktif) ?>\">\n        <?= e($menu['label']) ?>\n    </a>\n<?php endforeach; ?>\n\nApa gaya penulisan perulangan yang digunakan pada kode di atas, dan apa keunggulannya?", ["Sintaks alternatif (endforeach;), sangat memudahkan pembacaan kode saat dicampur dengan elemen HTML.", "Sintaks kurung kurawal standar ({ }), wajib digunakan untuk menghindari error Parse.", "Sintaks inline JavaScript yang disisipkan ke dalam PHP.", "Sintaks ekspresi ternary ganda.", "Perulangan berbasis while-do tradisional."], 0],
-["Perhatikan kode array data murid berikut di berkas data/murid.php:\n\n<?php\nreturn [\n    ['nis' => '2401', 'nama' => 'Ahmad Fauzi', 'nilai' => 85],\n    ['nis' => '2402', 'nama' => 'Bunga Lestari', 'nilai' => 92]\n];\n\nBagaimana cara yang paling tepat untuk menangkap kembalian data tersebut di halaman utama (index.php)?", ["$daftar_murid = include 'data/murid.php';", "$daftar_murid = require __DIR__ . '/data/murid.php';", "Menggunakan fungsi file_get_contents('data/murid.php')", "Menggunakan fungsi json_decode()", "Cukup memanggil nama berkas langsung di dalam tag <img>"], 1],
-["Apa hasil kembalian dari fungsi array_column($daftar_murid, 'nilai') apabila $daftar_murid berisi data murid seperti pada soal nomor 44?", ["Sebuah array asosiatif dengan kunci 'nis' dan 'nama'.", "Sebuah array satu dimensi yang berisi kumpulan nilai seluruh murid saja (contoh: [85, 92]).", "Total penjumlahan seluruh nilai murid (yaitu 177).", "Nilai rata-rata dari seluruh murid.", "Nilai tertinggi dari array murid."], 1],
-["Perhatikan kode fungsi bantu inputPost() di bawah ini:\n\nfunction inputPost(string $nama): string {\n    $nilai = $_POST[$nama] ?? '';\n    if (!is_string($nilai)) {\n        return '';\n    }\n    return trim($nilai);\n}\n\nMengapa pengecekan !is_string($nilai) sangat penting di dalam fungsi tersebut?", ["Untuk mencegah error jika pengguna dengan sengaja mengirimkan data manipulasi berupa array (misal: name[]) alih-alih teks biasa.", "Untuk memastikan bahwa data yang dikirim wajib berupa angka bulat.", "Untuk mengubah huruf kecil menjadi huruf kapital secara otomatis.", "Untuk mengenkripsi teks menggunakan algoritma MD5.", "Agar fungsi dapat berjalan tanpa parameter."], 0],
-["Perhatikan potongan script untuk fungsi old() berikut:\n\nfunction old(array $data, string $kolom): string {\n    return e($data[$kolom] ?? '');\n}\n\nJika fungsi old() ini sudah memanggil fungsi e() di dalamnya, apa akibatnya jika saat pemanggilan di HTML kita menuliskan seperti ini: value=\"<?= e(old($data, 'nama')) ?>\"?", ["Nilai form akan tampil dengan sangat sempurna dan aman.", "Terjadi proses double escape (pengecapan ganda), sehingga karakter khusus akan berubah menjadi entitas ganda (misal tanda petik menjadi &#039;) dan merusak tampilan input.", "Kolom form otomatis terkunci (disabled).", "Memicu peringatan Warning: Undefined function.", "Tidak ada efek apa pun."], 1],
-["Manakah urutan alur kerja logika yang paling benar pada halaman form pendaftaran dengan penanganan (handling) yang baik?", ["Proses data -> Validasi -> Ambil input -> Tampilkan form.", "Buka halaman (GET) / Kirim Form (POST) -> Ambil dan Sanitasi Input -> Validasi Sisi Server -> Cek apakah ada error (count($errors) === 0) -> Jika ada error, tampilkan form kembali beserta pesan error dan old input; jika tidak ada error, tampilkan halaman sukses.", "Validasi di browser -> Simpan ke database -> Sanitasi terakhir.", "Cetak hasil sukses -> Validasi input -> Kirim email.", "Kirim data -> Escape data -> Validasi format -> Selesai tanpa cek error."], 1],
-["Mengapa dalam pembuatan web sekolah modular kita disarankan menggunakan fungsi pembungkus kelasInput($errors, 'kolom') untuk menghasilkan kelas CSS pada elemen input form?", ["Agar warna latar belakang form berubah menjadi merah otomatis dan atribut aria-invalid=\"true\" terpasang saat kolom tersebut memiliki catatan error di dalam array $errors.", "Untuk mempercepat koneksi database MySQL.", "Agar input form dapat memutar animasi bergerak saat diklik.", "Untuk mengubah ukuran huruf input menjadi huruf tebal.", "Agar browser otomatis menerjemahkan bahasa Inggris ke Indonesia."], 0],
-["Manakah praktik terbaik (best practices) yang salah dan dilarang dalam pengelolaan keamanan serta struktur kode PHP?", ["Selalu melakukan trim() sebelum memeriksa apakah input kosong.", "Menyimpan sandi (password) pengguna secara mentah (plain text) di dalam berkas atau database tanpa fungsi hash.", "Menggunakan prepared statement atau fungsi validasi ketat untuk menghindari celah injeksi.", "Memisahkan logika program, konfigurasi, data, dan tampilan template.", "Melakukan escape pada setiap data keluaran (output) pengguna dengan htmlspecialchars()."], 1]
-]}];
+/* =========================================================
+   Simulasi Ujian — tema "Lapangan"
+   Hijau lapangan + kuning peluit, dengan motif garis lintasan.
+   ========================================================= */
+
+:root{
+  --bg:#EBF1EE;
+  --surface:#FFFFFF;
+  --ink:#0F1F1A;
+  --muted:#53665F;
+  --line:#D3DFD8;
+
+  --court:#0E6B52;
+  --court-d:#0A5441;
+  --on-court:#FFFFFF;
+  --court-soft:#DCEFE6;
+  --court-line:#86C6AB;
+  --hero:#0E6B52;
+
+  --whistle:#FFC531;
+  --whistle-ink:#3B2A00;
+  --whistle-soft:#FFF1C7;
+
+  --ok:#12794A;
+  --ok-soft:#DDF1E5;
+  --bad:#BE3A2C;
+  --bad-soft:#FBE4E0;
+
+  --shadow:0 1px 2px rgba(15,31,26,.06),0 14px 28px -18px rgba(15,31,26,.28);
+  --f-head:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --f-body:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+
+  --r-chip:10px;
+  --r-btn:12px;
+  --r-opt:14px;
+  --r-card:20px;
+  color-scheme:light;
+}
+
+:root[data-theme="dark"]{
+  --bg:#0A1310;
+  --surface:#12201B;
+  --ink:#E8F2ED;
+  --muted:#93AAA1;
+  --line:#243832;
+
+  --court:#42CC9E;
+  --court-d:#7EE0BC;
+  --on-court:#04271C;
+  --court-soft:#143629;
+  --court-line:#2C6F57;
+  --hero:#0F4234;
+
+  --whistle-ink:#FFE9A8;
+  --whistle-soft:#3A2F0C;
+
+  --ok:#52D694;
+  --ok-soft:#133528;
+  --bad:#FF8173;
+  --bad-soft:#3C1E1A;
+
+  --shadow:0 0 0 1px rgba(255,255,255,.02);
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--f-body);font-size:1rem;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:not-allowed}
+h1,h2,h3{font-family:var(--f-head);line-height:1.12;letter-spacing:-.015em;margin:0}
+p{margin:0}
+:focus-visible{outline:3px solid var(--court);outline-offset:2px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg{display:block;flex:none}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Bar atas ---------- */
+.bar{
+  position:sticky;top:0;z-index:10;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  padding-top:env(safe-area-inset-top,0px);
+}
+.bar-in{
+  max-width:1080px;margin:0 auto;height:var(--bar-h,60px);padding:0 16px;
+  display:flex;align-items:center;gap:12px;
+}
+.brand{display:flex;align-items:center;gap:10px;font:700 1.05rem var(--f-head);letter-spacing:-.01em}
+.brand-mark{width:32px;height:32px;border-radius:10px;background:var(--court);color:var(--on-court);display:grid;place-items:center}
+.brand-mark .i{width:18px;height:18px}
+.grow{flex:1;min-width:0}
+.ib{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  color:var(--ink);transition:background .15s;
+}
+.ib:hover{background:var(--court-soft)}
+.bar-title{flex:1;min-width:0;line-height:1.2}
+.bar-title strong{display:block;font:700 1rem var(--f-head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-title span{font-size:.8rem;color:var(--muted)}
+
+.timer{
+  display:flex;align-items:center;gap:8px;padding:0 14px;height:40px;border-radius:999px;
+  background:var(--surface);border:1.5px solid var(--line);
+  font:700 1.05rem var(--f-head);font-variant-numeric:tabular-nums;
+}
+.timer .i{width:18px;height:18px;color:var(--muted)}
+.timer.warn{background:var(--whistle-soft);border-color:var(--whistle);color:var(--whistle-ink)}
+.timer.warn .i{color:inherit}
+.timer.danger{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.timer.danger .i{color:inherit;animation:beat 1s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.25)}}
+
+/* ---------- Tombol ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:0 22px;border-radius:var(--r-btn);
+  background:var(--surface);color:var(--ink);border:1.5px solid var(--line);
+  font-weight:700;transition:transform .12s,background .15s,border-color .15s;
+}
+.btn:hover:not(:disabled){border-color:var(--court)}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn:disabled{opacity:.4}
+.btn.pri{background:var(--court);border-color:var(--court);color:var(--on-court)}
+.btn.pri:hover:not(:disabled){background:var(--court-d);border-color:var(--court-d)}
+:root[data-theme="dark"] .btn.pri:hover:not(:disabled){background:var(--court);filter:brightness(1.08)}
+.btn.block{width:100%}
+.btn.ghost{background:transparent}
+.btn.danger-t{border-color:transparent;background:none;color:var(--bad);min-height:44px}
+
+/* ---------- Halaman beranda ---------- */
+.page{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+.intro{padding:20px 0 24px;max-width:34rem}
+.intro h1{font-size:clamp(2.1rem,7vw,3.4rem);font-weight:800;letter-spacing:-.03em}
+.intro p{margin-top:12px;color:var(--muted);font-size:1.05rem;max-width:30rem}
+
+.exams{display:grid;gap:20px}
+@media(min-width:760px){.exams{grid-template-columns:repeat(2,1fr)}}
+
+.hero{
+  position:relative;overflow:hidden;isolation:isolate;
+  background:var(--hero);color:#fff;border-radius:28px;padding:24px 22px 22px;
+  display:flex;flex-direction:column;gap:18px;
+}
+.hero .lanes{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero .lanes path{fill:none;stroke:rgba(255,255,255,.16);stroke-width:2}
+.hero .lanes path.dash{stroke-dasharray:6 10;stroke:rgba(255,255,255,.22)}
+.hero::after{content:'';position:absolute;top:26px;right:24px;width:14px;height:14px;border-radius:50%;background:var(--whistle)}
+.hero h2{font-size:clamp(1.55rem,5vw,2rem);font-weight:800;letter-spacing:-.02em;max-width:15ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.meta li{
+  list-style:none;display:flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.14);border-radius:999px;padding:5px 12px;font-size:.88rem;font-weight:600;
+}
+.meta{margin:0;padding:0}
+.meta .i{width:15px;height:15px}
+
+.setup{display:grid;gap:12px;background:rgba(0,0,0,.2);border-radius:18px;padding:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:rgba(0,0,0,.25);border-radius:12px;padding:4px}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.seg span{
+  display:block;text-align:center;padding:10px 6px;border-radius:9px;font-weight:700;font-size:.93rem;
+  color:rgba(255,255,255,.8);transition:background .15s,color .15s;
+}
+.seg input:checked+span{background:#fff;color:#0A3F31}
+.seg input:focus-visible+span{outline:3px solid var(--whistle);outline-offset:1px}
+.mode-hint{font-size:.85rem;color:rgba(255,255,255,.82);margin-top:-2px}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;cursor:pointer;min-height:44px}
+.switch input{position:absolute;opacity:0}
+.switch .sw{
+  width:48px;height:28px;border-radius:999px;background:rgba(255,255,255,.28);position:relative;flex:none;transition:background .15s;
+}
+.switch .sw::after{
+  content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .18s;
+}
+.switch input:checked+.sw{background:var(--whistle)}
+.switch input:checked+.sw::after{transform:translateX(20px)}
+.switch input:focus-visible+.sw{outline:3px solid #fff;outline-offset:2px}
+
+.hero .btn{border-color:transparent}
+.hero .btn.pri{background:var(--whistle);color:var(--whistle-ink);font-size:1.05rem;min-height:54px}
+:root[data-theme="dark"] .hero .btn.pri{color:#2B1F00}
+.hero .btn.pri:hover:not(:disabled){background:#FFD25E;border-color:transparent}
+.hero .btn.alt{background:rgba(255,255,255,.16);color:#fff}
+.hero .btn.alt:hover:not(:disabled){background:rgba(255,255,255,.26)}
+.resume{background:#fff;color:#0A3F31;border-radius:16px;padding:14px;display:grid;gap:10px}
+.resume b{font-family:var(--f-head);font-size:1.05rem}
+.resume small{display:block;color:#476157;font-size:.88rem}
+.hero .resume .btn.pri{background:var(--court);color:#fff}
+.best{display:flex;align-items:center;gap:8px;font-size:.92rem;color:rgba(255,255,255,.9)}
+.best b{color:var(--whistle)}
+
+.tips{display:grid;gap:10px;align-content:start}
+.tip{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:16px 18px;display:flex;gap:14px}
+.tip .ico{flex:none;width:40px;height:40px;border-radius:12px;background:var(--court-soft);color:var(--court-d);display:grid;place-items:center}
+:root[data-theme="dark"] .tip .ico{color:var(--court)}
+.tip h3{font-size:1rem;margin-bottom:2px}
+.tip p{color:var(--muted);font-size:.93rem}
+.tips h2{font-size:1.15rem;margin:2px 2px 4px}
+@media(min-width:760px){.tips{grid-column:1/-1;grid-template-columns:repeat(3,1fr)}.tips h2{grid-column:1/-1}}
+
+/* ---------- Layar ujian ---------- */
+.layout{max-width:1080px;margin:0 auto;padding:16px 16px 0;display:grid;gap:16px;align-items:start}
+@media(min-width:920px){.layout{grid-template-columns:minmax(0,1fr) 300px;gap:28px;padding-top:24px}}
+.main{min-width:0}
+
+.prog{display:grid;gap:8px;margin-bottom:14px}
+.prog-top{display:flex;justify-content:space-between;font-size:.88rem;color:var(--muted);font-weight:600}
+.prog-top b{color:var(--ink)}
+.track{
+  position:relative;height:14px;border-radius:999px;background:var(--surface);border:1.5px solid var(--line);
+  background-image:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 16px);
+  background-size:100% 2px;background-repeat:no-repeat;background-position:0 50%;
+}
+.track .fill{position:absolute;left:0;top:-1.5px;bottom:-1.5px;border-radius:999px;background:var(--court);transition:width .35s ease;min-width:14px}
+.track .fill::after{
+  content:'';position:absolute;right:-1px;top:50%;width:18px;height:18px;border-radius:50%;
+  background:var(--whistle);border:3px solid var(--surface);transform:translate(0,-50%);box-shadow:0 0 0 1.5px var(--court);
+}
+
+.strip{
+  position:relative;display:flex;gap:8px;overflow-x:auto;padding:6px 4px 10px;margin:0 -4px 8px;
+  scrollbar-width:none;scroll-snap-type:x proximity;
+}
+.strip::-webkit-scrollbar{display:none}
+.strip .chip{scroll-snap-align:center}
+.strip .more{
+  flex:none;height:44px;padding:0 14px;border-radius:var(--r-chip);border:1.5px solid var(--line);background:var(--surface);
+  font-weight:700;display:flex;align-items:center;gap:6px;position:sticky;right:0;
+}
+@media(min-width:920px){.strip{display:none}}
+
+.chip{
+  flex:none;min-width:44px;height:44px;border-radius:var(--r-chip);border:1.5px solid var(--line);background:var(--surface);
+  font:700 .98rem var(--f-head);color:var(--muted);position:relative;transition:background .15s,border-color .15s;
+}
+.chip.ans{background:var(--court-soft);border-color:var(--court-line);color:var(--ink)}
+.chip.cur{background:var(--court);border-color:var(--court);color:var(--on-court)}
+.chip.flag::after{
+  content:'';position:absolute;top:-5px;right:-5px;width:14px;height:14px;border-radius:50%;
+  background:var(--whistle);border:2.5px solid var(--bg);
+}
+.dialog .chip.flag::after,.panel .chip.flag::after{border-color:var(--surface)}
+
+.qcard{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);
+  padding:20px 18px;box-shadow:var(--shadow);
+}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.qno{font:700 .95rem var(--f-head);color:var(--muted)}
+.qno b{color:var(--ink);font-size:1.2rem}
+.flagbtn{
+  display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;
+  border:1.5px solid var(--line);font-weight:700;font-size:.9rem;color:var(--muted);transition:background .15s,border-color .15s;
+}
+.flagbtn[aria-pressed="true"]{background:var(--whistle-soft);border-color:var(--whistle);color:var(--whistle-ink)}
+.flagbtn[aria-pressed="true"] .i{fill:var(--whistle)}
+.flagbtn .i{width:17px;height:17px}
+
+.qt{font-size:clamp(1.1rem,.98rem + .55vw,1.3rem);font-weight:600;line-height:1.5;max-width:62ch;margin-bottom:20px}
+
+.opts{display:grid;gap:10px}
+.opt{
+  display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:start;width:100%;text-align:left;
+  padding:13px 14px;min-height:56px;border-radius:var(--r-opt);border:1.5px solid var(--line);background:var(--surface);
+  line-height:1.45;transition:border-color .15s,background .15s,transform .1s;
+}
+.opt:hover:not(:disabled){border-color:var(--court)}
+.opt:active:not(:disabled){transform:scale(.99)}
+.opt .ltr{
+  width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  font:700 .98rem var(--f-head);background:var(--bg);border:1.5px solid var(--line);color:var(--muted);transition:all .15s;
+}
+.opt .tx{padding-top:5px}
+.opt[aria-checked="true"]{border-color:var(--court);background:var(--court-soft)}
+.opt[aria-checked="true"] .ltr{background:var(--court);border-color:var(--court);color:var(--on-court)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .ltr{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .ltr{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt:disabled{opacity:1;cursor:default}
+
+.fb{margin-top:14px;padding:12px 14px;border-radius:var(--r-opt);font-weight:600;display:flex;gap:10px;align-items:flex-start}
+.fb.ok{background:var(--ok-soft);color:var(--ok)}
+.fb.no{background:var(--bad-soft);color:var(--bad)}
+.fb .i{margin-top:2px}
+.fb span{color:var(--ink);font-weight:500}
+
+.actions{
+  position:sticky;bottom:0;z-index:5;display:flex;gap:10px;
+  padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));margin-top:16px;
+  background:linear-gradient(to top,var(--bg) 72%,transparent);
+}
+.actions .btn{min-height:52px}
+.actions .next{flex:1}
+
+.panel{
+  display:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:18px;
+  position:sticky;top:84px;box-shadow:var(--shadow);
+}
+@media(min-width:920px){.panel{display:block}}
+.panel h2{font-size:1.1rem;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.grid .chip{width:100%;min-width:0;aspect-ratio:1;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0;font-size:.82rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px;border:1.5px solid var(--line);background:var(--surface)}
+.legend i.a{background:var(--court-soft);border-color:var(--court-line)}
+.legend i.c{background:var(--court);border-color:var(--court)}
+.legend i.f{background:var(--whistle);border-color:var(--whistle);border-radius:50%}
+
+/* ---------- Dialog ---------- */
+dialog{
+  border:0;padding:0;background:var(--surface);color:var(--ink);border-radius:24px;
+  width:calc(100% - 32px);max-width:440px;max-height:86vh;overflow:auto;box-shadow:0 30px 80px -20px rgba(0,0,0,.5);
+}
+dialog::backdrop{background:rgba(6,16,12,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+dialog[open]{animation:pop .22s ease-out}
+dialog[open]::backdrop{animation:fade .22s ease-out}
+@keyframes pop{from{transform:translateY(14px);opacity:0}}
+@keyframes fade{from{opacity:0}}
+.dialog{padding:24px 22px calc(22px + env(safe-area-inset-bottom,0px))}
+.dialog h2{font-size:1.35rem;margin-bottom:8px}
+.dialog p{color:var(--muted)}
+.dialog .stats{display:flex;gap:8px;margin:16px 0 4px}
+.dialog .stat{flex:1;border-radius:14px;background:var(--bg);padding:10px 8px;text-align:center}
+.dialog .stat b{display:block;font:800 1.5rem var(--f-head)}
+.dialog .stat span{font-size:.8rem;color:var(--muted)}
+.dialog .btns{display:grid;gap:10px;margin-top:20px}
+.dialog .grid{margin-top:16px}
+@media(max-width:640px){
+  dialog{margin:auto 0 0;width:100%;max-width:none;border-radius:26px 26px 0 0}
+  dialog[open]{animation:sheet .26s cubic-bezier(.2,.8,.2,1)}
+  @keyframes sheet{from{transform:translateY(100%)}}
+}
+
+/* ---------- Hasil ---------- */
+.result{max-width:760px;margin:0 auto;padding:20px 16px 56px}
+.score-card{
+  position:relative;overflow:hidden;isolation:isolate;background:var(--hero);color:#fff;border-radius:28px;
+  padding:26px 20px 22px;text-align:center;
+}
+.score-card .lanes{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.score-card .lanes path{fill:none;stroke:rgba(255,255,255,.14);stroke-width:2}
+.score-card h1{font-size:1.1rem;font-weight:600;opacity:.9;font-family:var(--f-body);letter-spacing:0}
+.ring{position:relative;width:176px;height:176px;margin:14px auto 8px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12;stroke-linecap:round}
+.ring .bg{stroke:rgba(255,255,255,.18)}
+.ring .fg{stroke:var(--whistle);stroke-dasharray:327;stroke-dashoffset:327;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.7,.2,1)}
+.ring.low .fg{stroke:#FF9A8B}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;font:800 3.4rem var(--f-head);letter-spacing:-.03em}
+.score-card .verdict{font:700 1.35rem var(--f-head)}
+.score-card .sub{opacity:.88;margin-top:4px;font-size:.96rem}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.tile{background:rgba(0,0,0,.22);border-radius:16px;padding:12px 4px}
+.tile b{display:block;font:800 1.4rem var(--f-head)}
+.tile span{font-size:.78rem;opacity:.85}
+.res-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 28px}
+
+.rv-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.rv-head h2{font-size:1.35rem}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 6px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.fchip{
+  flex:none;height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);
+  font-weight:700;font-size:.9rem;color:var(--muted);display:flex;align-items:center;gap:6px;
+}
+.fchip small{font-weight:700;opacity:.8}
+.fchip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+
+.rv{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--bad);border-radius:var(--r-card);padding:16px;margin-bottom:12px}
+.rv.ok{border-left-color:var(--ok)}
+.rv.nul{border-left-color:var(--whistle)}
+.rv-top{display:flex;align-items:center;gap:8px;margin-bottom:8px;font:700 .95rem var(--f-head)}
+.badge{padding:3px 10px;border-radius:999px;font:700 .8rem var(--f-body)}
+.badge.ok{background:var(--ok-soft);color:var(--ok)}
+.badge.no{background:var(--bad-soft);color:var(--bad)}
+.badge.nul{background:var(--whistle-soft);color:var(--whistle-ink)}
+.rv .qt{font-size:1.02rem;margin-bottom:12px}
+.ro{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:start;padding:8px 10px;border-radius:12px;font-size:.95rem;border:1.5px solid transparent}
+.ro .l{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 .82rem var(--f-head);background:var(--bg);color:var(--muted)}
+.ro.key{background:var(--ok-soft);border-color:var(--ok)}
+.ro.key .l{background:var(--ok);color:#fff}
+.ro.mine{background:var(--bad-soft);border-color:var(--bad)}
+.ro.mine .l{background:var(--bad);color:#fff}
+.ro .tag{font-size:.75rem;font-weight:700;padding-top:4px;white-space:nowrap}
+.ro.key .tag{color:var(--ok)}
+.ro.mine .tag{color:var(--bad)}
+.empty{text-align:center;color:var(--muted);padding:32px 12px;border:1.5px dashed var(--line);border-radius:var(--r-card)}
+
+.noscript{padding:40px 20px;text-align:center}
+
+@media(max-width:380px){
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .timer{padding:0 10px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* ---------- Teks soal & blok kode ---------- */
+.qp{white-space:pre-line}
+.qp+.qp{margin-top:12px}
+pre.code{
+  margin:12px 0;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:12px;
+  overflow-x:auto;white-space:pre;tab-size:4;-webkit-overflow-scrolling:touch;
+  font:500 .86rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;color:var(--ink);
+}
+pre.code code{font:inherit}
